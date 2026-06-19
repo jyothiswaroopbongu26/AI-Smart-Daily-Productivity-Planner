@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Daily Productivity Planner</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f7fb;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+label{
+    font-weight:bold;
+}
+textarea,input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0056b3;
+}
+.output{
+    margin-top:25px;
+    padding:15px;
+    background:#eef6ff;
+    border-radius:8px;
+    white-space:pre-wrap;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📅 AI Smart Daily Productivity Planner</h1>
+
+<label>Today's Tasks</label>
+<textarea id="tasks" rows="5"
+placeholder="Example:
+Complete Java assignment
+Study DSA
+Exercise"></textarea>
+
+<label>Productivity Level</label>
+<select id="productivity">
+<option>Very Low</option>
+<option>Low</option>
+<option selected>Moderate</option>
+<option>High</option>
+<option>Very High</option>
+</select>
+
+<label>Available Time</label>
+<input type="text" id="time"
+placeholder="Example: 4 hours">
+
+<label>Stress Level (1-10)</label>
+<input type="range" id="stress" min="1" max="10" value="5">
+<p>Current Stress Level: <span id="stressValue">5</span></p>
+
+<button onclick="generatePlan()">Generate Daily Plan</button>
+
+<div class="output" id="result"></div>
+
+</div>
+
+<script>
+
+const slider=document.getElementById("stress");
+
+slider.oninput=function(){
+document.getElementById("stressValue").innerHTML=this.value;
+}
+
+function generatePlan(){
+
+let tasks=document.getElementById("tasks").value.trim();
+let productivity=document.getElementById("productivity").value;
+let time=document.getElementById("time").value;
+let stress=slider.value;
+
+if(tasks==""){
+alert("Please enter today's tasks.");
+return;
+}
+
+let taskArray=tasks.split("\n");
+
+let priority="";
+
+taskArray.forEach(task=>{
+priority+="🔴 "+task+"\n";
+});
+
+let tips="";
+
+if(stress>=7){
+tips=
+"• Work in short 25-minute sessions.\n"+
+"• Take regular breaks.\n"+
+"• Avoid multitasking.";
+}
+else{
+tips=
+"• Finish important tasks first.\n"+
+"• Keep your phone away.\n"+
+"• Stay hydrated.";
+}
+
+let wellness=(stress>=7)?
+"🌿 Take a 10-minute walk and practice deep breathing.":
+"🌿 Drink water and stretch every hour.";
+
+let output=
+`📋 TASK OVERVIEW
+
+Tasks:
+${tasks}
+
+Productivity Level: ${productivity}
+
+Available Time: ${time}
+
+Stress Level: ${stress}/10
+
+
+📅 TODAY'S OPTIMIZED SCHEDULE
+
+Use your ${time} wisely.
+Start with your highest priority tasks.
+Take a 10-minute break after every hour.
+
+
+✅ PRIORITY TASKS
+
+${priority}
+
+
+🎯 PRODUCTIVITY TIPS
+
+${tips}
+
+
+🌿 WELLNESS RECOMMENDATION
+
+${wellness}
+
+
+💡 MOTIVATION
+
+"Success doesn't come from what you do occasionally. It comes from what you do consistently."
+
+
+⚡ QUICK SUMMARY
+
+Focus on your most important tasks first.
+Stay consistent, take breaks, and have a productive day! 🚀`;
+
+document.getElementById("result").innerText=output;
+
+}
+
+</script>
+
+</body>
+</html>
